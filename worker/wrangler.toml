@@ -1,0 +1,23 @@
+name = "cloudflare-temp-email"
+main = "src/worker.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+keep_vars = true
+
+[[routes]]
+pattern = "api.crop.dpdns.org"
+custom_domain = true
+
+[vars]
+PREFIX = "tmp"
+DEFAULT_DOMAINS = ["crop.dpdns.org"]
+DOMAINS = ["crop.dpdns.org"]
+ENABLE_USER_CREATE_EMAIL = true
+ENABLE_USER_DELETE_EMAIL = true
+ENABLE_AUTO_REPLY = false
+FRONTEND_URL = "https://mail.crop.dpdns.org"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "temp-email-db"
+database_id = "ed88d624-9272-4440-8aad-5e121864d804"
